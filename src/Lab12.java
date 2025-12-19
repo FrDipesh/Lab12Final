@@ -10,11 +10,10 @@ import java.util.Scanner;
 import static java.nio.file.StandardOpenOption.CREATE;
 
 public class  Lab12 {
-    //need to add the "throws IOException" after typical main phrase
     public static void main(String[] args) throws IOException   {
 
         JFileChooser chooser = new JFileChooser();
-
+        int result = chooser.showOpenDialog(null);
 
         try {
 
@@ -40,14 +39,13 @@ public class  Lab12 {
                     System.out.println(totaLine + ": " + line);
 
                     int spaces = countSpaces(line);
-                    int chars = line.length();
+                    int Character = line.length();
                     int words = spaces + 1;
 
-                    rec = reader.readLine();
-                    totalCharacter += rec.length();
-
-                    line++;
-                    System.out.printf("\nLine%4d: %-60s ", line, rec);
+                    totaLine++;
+                    totalSpaces += spaces;
+                    totalCharacter += Character;
+                    totaWords += words;
 
                 }
                 reader.close();
@@ -69,18 +67,13 @@ public class  Lab12 {
             System.out.println("File not found!");
             e.printStackTrace();
         }
+    }
 
-        catch (IOException e) {
-            e.printStackTrace();
+    public static int countSpaces(String s) {
+        int count = 0;
+        for (char c : s.toCharArray()) {
+            if (c == ' ') count++;
         }
-
-        public static int countSpaces(String s) {
-            int count = 0;
-            for (char c : s.toCharArray()) {
-                if (c == ' ') count++;
-            }
-            return count;
-        }
-
+        return count;
     }
 }
